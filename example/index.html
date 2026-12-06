@@ -63,7 +63,7 @@
         <script src="../src/entities/stairs.js"></script>
         <script src="../src/entities/sprite.js"></script>
         <script src="../src/entities/animsprite.js"></script>
-        <script src="../src/entities/tileset.js"></script>
+        <script src="../src/entities/tileset.js?v=rect-colliders-2"></script>
         <script src="../src/entities/actor.js"></script>
         <script src="../src/entities/mask.js"></script>
         <script src="../src/entities/shape.js"></script>
@@ -72,11 +72,11 @@
         <script src="../src/entities/light.js"></script>
         <script src="../src/entities/zgate.js"></script>
         <script src="../src/loaders/acx.js"></script>
-        <script src="../src/loaders/tsx.js"></script>
+        <script src="../src/loaders/tsx.js?v=rect-colliders-2"></script>
         <script src="../src/loaders/tmx.js"></script>
         <script src="../src/cache.js"></script>
         <script src="../src/spatial-grid.js"></script>
-        <script src="../src/level.js"></script>
+        <script src="../src/level.js?v=rect-colliders-2"></script>
         <script src="../src/lighting.js"></script>
         <script src="../src/utils.js"></script>
         <script src="../src/view.js"></script>
@@ -96,8 +96,28 @@
 
         <!-- TSX -->
         <script id="test-tsx" type="text/xml">
-            <tileset version="1.10" tiledversion="1.10.2" name="test" tilewidth="16" tileheight="16" tilecount="87" columns="29">
+            <tileset version="1.10" tiledversion="1.12.2" name="test" tilewidth="16" tileheight="16" tilecount="87" columns="29">
              <image source="../public/sprites/environment/ground.png" width="464" height="48"/>
+             <tile id="67">
+              <objectgroup draworder="index" id="3">
+               <object id="3" x="11" y="0" width="5" height="16"/>
+              </objectgroup>
+             </tile>
+             <tile id="69">
+              <objectgroup draworder="index" id="2">
+               <object id="1" x="0" y="0" width="5" height="16"/>
+              </objectgroup>
+             </tile>
+             <tile id="70">
+              <objectgroup draworder="index" id="2">
+               <object id="1" x="10" y="0" width="6" height="16"/>
+              </objectgroup>
+             </tile>
+             <tile id="72">
+              <objectgroup draworder="index" id="2">
+               <object id="1" x="0" y="0" width="6" height="16"/>
+              </objectgroup>
+             </tile>
             </tileset>
         </script>
 
@@ -1093,7 +1113,7 @@
                 // Update and render environment
                 level.update(deltaTime);
                 level.render(view);
-                // level.debug(view);
+                level.debug(view);
 
                 // Render glow layer for items
                 if ('mob' in level.actors) for (const item of Object.values(level.actors.mob)) {

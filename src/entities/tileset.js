@@ -16,6 +16,9 @@ class TileSet extends Sprite {
         // Animations { frame: {nr: current sequence, timer: current descending, seqence: [[frame, ms], [frame, ms], ...]}, }
         this.anim = {};
 
+        // Map of tile IDs to arrays of unscaled collision rectangles.
+        this.colliders = args.colliders || {};
+
         if ('anim' in args) Object.entries(args.anim).forEach(([frame, sequence]) => {
             this.anim[frame] = {nr: 0, timer: sequence[0][1], sequence};
         });
@@ -40,12 +43,25 @@ class TileSet extends Sprite {
             for (let col = 0; col < line.length; col++) {
                 const index = line[col] - first;
                 if (index > -1) {
-                    colliders.push({
-                        left: x - margin,
-                        top: y - margin,
-                        right: x + this.tile.scaled.width + margin,
-                        bottom: y + this.tile.scaled.height + margin
-                    });
+                    const rectangles = this.colliders[index];
+                    if (rectangles?.length) {
+                        const factor = this.tile.scaled.factor;
+                        for (const rectangle of rectangles) {
+                            colliders.push({
+                                left: x + rectangle.x * factor - margin,
+                                top: y + rectangle.y * factor - margin,
+                                right: x + (rectangle.x + rectangle.width) * factor + margin,
+                                bottom: y + (rectangle.y + rectangle.height) * factor + margin
+                            });
+                        }
+                    } else {
+                        colliders.push({
+                            left: x - margin,
+                            top: y - margin,
+                            right: x + this.tile.scaled.width + margin,
+                            bottom: y + this.tile.scaled.height + margin
+                        });
+                    }
                 }
                 x += this.tile.scaled.width;
             }
@@ -125,20 +141,15 @@ class TileSet extends Sprite {
 
     debug(view, tiles, sx = 0, sy = 0, first = 0) {
 
-        let x = (-sx * this.tile.scaled.factor) + this.tile.scaled.halfWidth;
-        let y = (-sy * this.tile.scaled.factor) + this.tile.scaled.halfHeight;
-        tiles.forEach(line => {
-            line.forEach(nr => {
-                const index = nr - first;
-                if (index > -1) {
-                    this.position(x, y);
-                    super.debug(view);
-                }
-                x += this.tile.scaled.width;
-            });
-            x = (-sx * this.tile.scaled.factor) + this.tile.scaled.halfWidth;
-            y += this.tile.scaled.height;
-        });
+        view.ctx.fillStyle = 'rgba(225,0,0,0.5)';
+        for (const collider of this.getColliders(tiles, sx, sy, first)) {
+            view.ctx.fillRect(
+                collider.left + view.center.x + view.offset.x,
+                collider.top + view.center.y + view.offset.y,
+                collider.right - collider.left,
+                collider.bottom - collider.top
+            );
+        }
 
     }
 

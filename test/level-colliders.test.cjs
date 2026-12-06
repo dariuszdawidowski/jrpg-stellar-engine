@@ -60,3 +60,21 @@ test('getColliders preserves single-tileset behavior and ignores empty GIDs', ()
     assert.deepEqual(Array.from(calls[0].map[0]), [0, 1, 2]);
     assert.deepEqual(Array.from(colliders, collider => collider.gid), [1, 2]);
 });
+test('debug draws cached collision rectangles once, without full-tile overlays from other tilesets', () => {
+    const level = createLevel();
+    const calls = [];
+    level.colliders = [
+        { left: 15, top: 0, right: 48, bottom: 48 },
+        { left: 48, top: 0, right: 78, bottom: 48 }
+    ];
+    const unexpectedDebug = () => assert.fail('debug must use actual level colliders');
+    level.tilesets.set('test', { first: 1, ref: { debug: unexpectedDebug } });
+    level.tilesets.set('water', { first: 88, ref: { debug: unexpectedDebug } });
+    level.layers.push({ class: 'colliders', map: [[68, 70]] });
+    level.debug({
+        center: { x: 100, y: 200 },
+        offset: { x: -10, y: -20 },
+        ctx: { fillRect: (...args) => calls.push(args) }
+    });
+    assert.deepEqual(calls, [[105, 180, 33, 48], [138, 180, 30, 48]]);
+});

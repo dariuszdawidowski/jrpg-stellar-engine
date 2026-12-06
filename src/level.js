@@ -985,20 +985,18 @@ class Level {
 
     debug(view) {
 
-        // Iterate layers
-        this.layers.forEach(layer => {
-
-            // Colliders
-            for (const tileset of this.tilesets.values()) {
-                if (layer.class == 'colliders')
-                    tileset.ref.debug(view, layer.map, this.offset.x, this.offset.y, tileset.first);
-            }
-
-        });
-
-        // Center view correction
+        // Draw the same cached rectangles used by movement and spatial queries.
         const ox = view.center.x + view.offset.x;
         const oy = view.center.y + view.offset.y;
+        view.ctx.fillStyle = 'rgba(225,0,0,0.5)';
+        for (const collider of this.getColliders()) {
+            view.ctx.fillRect(
+                collider.left + ox,
+                collider.top + oy,
+                collider.right - collider.left,
+                collider.bottom - collider.top
+            );
+        }
 
         // Spawn points
         Object.entries(this.spawnpoints).forEach(([name, points]) => {

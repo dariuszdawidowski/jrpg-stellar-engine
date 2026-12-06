@@ -55,9 +55,26 @@ class LoaderTSX {
             params.resource = await this.fetchImage(params.resource);
         }
 
+        // Tile collision rectangles are stored in unscaled atlas pixels.
+        const colliders = {};
         // Animations
         const anim = {};
         tileset.querySelectorAll('tile').forEach(tile => {
+            const rectangles = [];
+            tile.querySelectorAll('objectgroup > object').forEach(object => {
+                // Tiled rectangles have no shape child; other shapes and rotations
+                // cannot be represented by the engine's axis-aligned collision boxes.
+                if (object.querySelector('ellipse, polygon, polyline, point, text') ||
+                    object.getAttribute('gid') !== null || Number(object.getAttribute('rotation') || 0) !== 0) return;
+                const x = Number(object.getAttribute('x') || 0);
+                const y = Number(object.getAttribute('y') || 0);
+                const width = Number(object.getAttribute('width'));
+                const height = Number(object.getAttribute('height'));
+                if ([x, y, width, height].every(Number.isFinite) && width > 0 && height > 0) {
+                    rectangles.push({ x, y, width, height });
+                }
+            });
+            if (rectangles.length > 0) colliders[tile.getAttribute('id')] = rectangles;
             const animation = tile.querySelector('animation');
             if (animation) {
                 const id = tile.getAttribute('id');
@@ -70,6 +87,7 @@ class LoaderTSX {
             }
         });
         if (Object.keys(anim).length > 0) params['anim'] = anim;
+        params.colliders = colliders;
         const newTileset = new TileSet(params);
         await newTileset.load();
         return newTileset;
