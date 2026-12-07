@@ -63,7 +63,7 @@
         <script src="../src/entities/stairs.js"></script>
         <script src="../src/entities/sprite.js"></script>
         <script src="../src/entities/animsprite.js"></script>
-        <script src="../src/entities/tileset.js?v=rect-colliders-2"></script>
+        <script src="../src/entities/tileset.js?v=tile-mirroring-1"></script>
         <script src="../src/entities/actor.js"></script>
         <script src="../src/entities/mask.js"></script>
         <script src="../src/entities/shape.js"></script>
@@ -72,11 +72,11 @@
         <script src="../src/entities/light.js"></script>
         <script src="../src/entities/zgate.js"></script>
         <script src="../src/loaders/acx.js"></script>
-        <script src="../src/loaders/tsx.js?v=rect-colliders-2"></script>
+        <script src="../src/loaders/tsx.js?v=tile-mirroring-1"></script>
         <script src="../src/loaders/tmx.js"></script>
         <script src="../src/cache.js"></script>
         <script src="../src/spatial-grid.js"></script>
-        <script src="../src/level.js?v=rect-colliders-2"></script>
+        <script src="../src/level.js?v=tile-mirroring-1"></script>
         <script src="../src/lighting.js"></script>
         <script src="../src/utils.js"></script>
         <script src="../src/view.js"></script>
@@ -144,27 +144,27 @@
         <!-- TMX -->
         <script id="test-tmx" type="text/xml">
             <map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="30" height="30" tilewidth="16" tileheight="16" infinite="0" nextlayerid="14" nextobjectid="13">
-            <tileset firstgid="1" source="test.tsx"/>
-            <tileset firstgid="88" source="water.tsx"/>
-            <tileset firstgid="97" source="props.tsx"/>
-            <imagelayer id="9" name="Sky" locked="1" parallaxx="0" parallaxy="0" repeatx="1" repeaty="1">
-            <image source="../public/sprites/environment/sky.png" width="256" height="256"/>
-            </imagelayer>
-            <imagelayer id="11" name="Sun" locked="1" offsetx="0" offsety="-120">
-            <image source="../public/sprites/environment/sun.png" width="256" height="256"/>
-            </imagelayer>
-            <imagelayer id="10" name="Clouds" locked="1" parallaxx="0.5" parallaxy="0.2" repeatx="1" repeaty="1">
-            <image source="../public/sprites/environment/clouds.png" width="256" height="256"/>
-            </imagelayer>
-            <layer id="1" name="Ground" width="30" height="30" locked="1">
-            <data encoding="csv">
+             <tileset firstgid="1" source="test.tsx"/>
+             <tileset firstgid="88" source="water.tsx"/>
+             <tileset firstgid="97" source="props.tsx"/>
+             <imagelayer id="9" name="Sky" locked="1" parallaxx="0" parallaxy="0" repeatx="1" repeaty="1">
+              <image source="../public/sprites/environment/sky.png" width="256" height="256"/>
+             </imagelayer>
+             <imagelayer id="11" name="Sun" locked="1" offsetx="0" offsety="-120">
+              <image source="../public/sprites/environment/sun.png" width="256" height="256"/>
+             </imagelayer>
+             <imagelayer id="10" name="Clouds" locked="1" parallaxx="0.5" parallaxy="0.2" repeatx="1" repeaty="1">
+              <image source="../public/sprites/environment/clouds.png" width="256" height="256"/>
+             </imagelayer>
+             <layer id="1" name="Ground" width="30" height="30" locked="1">
+              <data encoding="csv">
             34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,
             34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,
-            46,34,7,8,8,8,9,34,46,34,34,34,34,34,34,34,34,34,34,34,34,34,34,7,8,8,8,9,34,34,
+            46,34,7,8,8,8,9,34,2147483694,34,34,34,34,34,34,34,34,34,34,34,34,34,34,7,8,8,8,9,34,34,
             34,34,36,37,37,37,38,34,34,34,34,34,34,34,34,34,34,34,34,34,34,46,34,36,37,37,37,38,34,34,
             34,34,36,37,37,37,38,46,34,34,34,34,45,34,34,34,34,47,34,34,34,34,34,36,37,37,37,38,34,34,
             34,34,36,37,37,37,38,34,34,34,34,34,45,34,34,34,34,47,34,34,34,34,34,36,37,37,37,38,34,34,
-            34,34,36,37,37,37,38,34,34,34,34,34,45,34,34,34,34,47,34,34,34,34,46,36,37,37,37,38,34,46,
+            34,34,36,37,37,37,38,34,34,34,34,34,45,34,34,34,34,47,34,34,34,34,2147483694,36,37,37,37,38,34,46,
             34,34,36,37,37,37,38,34,34,34,34,34,34,34,34,34,78,34,34,34,34,34,46,36,37,37,37,38,34,34,
             34,34,36,37,37,37,38,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,36,37,37,37,38,34,34,
             34,34,36,37,37,37,38,34,34,1,2,2,2,2,2,2,2,2,2,2,3,34,34,36,37,37,37,38,34,34,
@@ -189,9 +189,9 @@
             34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,
             34,34,46,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34
             </data>
-            </layer>
-            <layer id="2" name="Colliders" class="Colliders" width="30" height="30" locked="1">
-            <data encoding="csv">
+             </layer>
+             <layer id="2" name="Colliders" class="Colliders" width="30" height="30" locked="1">
+              <data encoding="csv">
             0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
             0,19,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,20,0,
             0,47,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,45,0,
@@ -223,34 +223,34 @@
             0,48,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,49,0,
             0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
             </data>
-            </layer>
-            <objectgroup id="4" name="Objects" locked="1">
-            <object id="2" name="player" type="Spawn" x="168" y="240">
-            <point/>
-            </object>
-            <object id="3" name="mob:penguin-acx" type="Spawn" x="312" y="240">
-            <point/>
-            </object>
-            <object id="4" name="Slope-E" type="Stairs" x="272.25" y="48.375">
-            <polygon points="0,0 15.625,15.5 15.75,79.25 -0.25,63.75"/>
-            </object>
-            <object id="5" name="Slope-W" type="Stairs" x="207.875" y="47.875">
-            <polygon points="0,0 -15.75,16 -15.75,79.75 0.125,64.125"/>
-            </object>
-            <object id="6" name="cave-tmx:East" type="Portal" x="400" y="294" width="16" height="12"/>
-            <object id="7" name="cave-tmx:West" type="Portal" x="64" y="294" width="16" height="12"/>
-            <object id="8" name="Out-W" type="Spawn" x="72" y="320">
-            <point/>
-            </object>
-            <object id="9" name="Out-E" type="Spawn" x="408" y="320">
-            <point/>
-            </object>
-            <object id="10" name="item:chest-acx" type="Spawn" x="232" y="90">
-            <point/>
-            </object>
-            </objectgroup>
-            <layer id="3" name="Cover" width="30" height="30" locked="1">
-            <data encoding="csv">
+             </layer>
+             <objectgroup id="4" name="Objects" locked="1">
+              <object id="2" name="player" type="Spawn" x="168" y="240">
+               <point/>
+              </object>
+              <object id="3" name="mob:penguin-acx" type="Spawn" x="312" y="240">
+               <point/>
+              </object>
+              <object id="4" name="Slope-E" type="Stairs" x="272.25" y="48.375">
+               <polygon points="0,0 15.625,15.5 15.75,79.25 -0.25,63.75"/>
+              </object>
+              <object id="5" name="Slope-W" type="Stairs" x="207.875" y="47.875">
+               <polygon points="0,0 -15.75,16 -15.75,79.75 0.125,64.125"/>
+              </object>
+              <object id="6" name="cave-tmx:East" type="Portal" x="400" y="294" width="16" height="12"/>
+              <object id="7" name="cave-tmx:West" type="Portal" x="64" y="294" width="16" height="12"/>
+              <object id="8" name="Out-W" type="Spawn" x="72" y="320">
+               <point/>
+              </object>
+              <object id="9" name="Out-E" type="Spawn" x="408" y="320">
+               <point/>
+              </object>
+              <object id="10" name="item:chest-acx" type="Spawn" x="232" y="90">
+               <point/>
+              </object>
+             </objectgroup>
+             <layer id="3" name="Cover" width="30" height="30" locked="1">
+              <data encoding="csv">
             0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
             0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
             0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -282,9 +282,9 @@
             0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
             0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
             </data>
-            </layer>
-            <layer id="12" name=".Hidden" width="30" height="30" locked="1" offsetx="0" offsety="-240">
-            <data encoding="csv">
+             </layer>
+             <layer id="12" name=".Hidden" width="30" height="30" locked="1" offsetx="0" offsety="-240">
+              <data encoding="csv">
             0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
             0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
             0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -316,12 +316,12 @@
             0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
             0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
             </data>
-            </layer>
-            <objectgroup id="13" name="Air">
-            <object id="12" name="mob:jinn-acx" type="Spawn" x="128" y="96">
-            <point/>
-            </object>
-            </objectgroup>
+             </layer>
+             <objectgroup id="13" name="Air">
+              <object id="12" name="mob:jinn-acx" type="Spawn" x="128" y="96">
+               <point/>
+              </object>
+             </objectgroup>
             </map>
         </script>
 
@@ -1113,7 +1113,7 @@
                 // Update and render environment
                 level.update(deltaTime);
                 level.render(view);
-                level.debug(view);
+                //level.debug(view);
 
                 // Render glow layer for items
                 if ('mob' in level.actors) for (const item of Object.values(level.actors.mob)) {

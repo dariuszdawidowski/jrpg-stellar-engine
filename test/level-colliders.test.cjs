@@ -78,3 +78,14 @@ test('debug draws cached collision rectangles once, without full-tile overlays f
     });
     assert.deepEqual(calls, [[105, 180, 33, 48], [138, 180, 30, 48]]);
 });
+
+test('mirrored GIDs select the original tileset while retaining flags for collider transforms', () => {
+    const level = createLevel();
+    const calls = [];
+    level.tilesets.set('later', { ref: createTileset('later', calls), first: 100 });
+    level.tilesets.set('earlier', { ref: createTileset('earlier', calls), first: 1 });
+    level.layers.push({ class: 'colliders', map: [[0x80000001, 0x40000064, 0xc0000002, 0x80000000]] });
+    level.getColliders();
+    assert.deepEqual(Array.from(calls[0].map[0]), [0x80000001, 0, 0xc0000002, 0]);
+    assert.deepEqual(Array.from(calls[1].map[0]), [0, 0x40000064, 0, 0]);
+});

@@ -48,6 +48,8 @@ const path = pathfinder.findPath(start, end, level.getColliderGrid());
 # Levels
 Compatible with "Tiled" map editor format (tsx+tmx) https://www.mapeditor.org/.
 
+Tile layers support Tiled horizontal and vertical mirror flags, including both together. The engine mirrors custom rectangular tile colliders along with the graphics, including animated tiles and chunk-rendered layers.
+
 `LoaderTMX.loadLevel()` and `LoaderTMX.parseLevel()` accept an optional `cullingMargin` in rendered pixels. It expands actor visibility checks on each edge of the viewport; the default is `0`.
 
 ## Level layers

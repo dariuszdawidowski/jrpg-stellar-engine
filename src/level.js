@@ -234,7 +234,7 @@ class Level {
         // Animated tiles can't be baked into a static bitmap - leave the whole chunk to be rendered live
         const dynamic = slice.some(row => row.some(nr => {
             for (const ts of this.tilesets.values()) {
-                const index = nr - ts.first;
+                const index = (nr & 0x0fffffff) - ts.first;
                 if (index > -1 && index in ts.ref.anim) return true;
             }
             return false;
@@ -308,9 +308,10 @@ class Level {
 
                 tilesets.forEach((tileset, index) => {
                     const nextFirst = tilesets[index + 1]?.first ?? Infinity;
-                    const tiles = layer.map.map(row => row.map(gid => (
-                        gid > 0 && gid >= tileset.first && gid < nextFirst ? gid : 0
-                    )));
+                    const tiles = layer.map.map(row => row.map(rawGid => {
+                        const gid = rawGid & 0x0fffffff;
+                        return gid > 0 && gid >= tileset.first && gid < nextFirst ? rawGid : 0;
+                    }));
                     this.colliders.push(...tileset.ref.getColliders(tiles, this.offset.x, this.offset.y, tileset.first, margin));
                 });
             });

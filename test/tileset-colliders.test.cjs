@@ -18,7 +18,7 @@ async function loadTileset(tiles, scale = 2) {
     const doc = { querySelector: name => name === 'tileset' ? root : null };
     class Sprite {
         constructor(args) {
-            this.tile = { scaled: { factor: args.scale, width: args.cell * args.scale, height: args.cell * args.scale } };
+            this.tile = { width: args.cell, height: args.cell, scaled: { factor: args.scale, width: args.cell * args.scale, height: args.cell * args.scale } };
         }
         async load() {}
     }

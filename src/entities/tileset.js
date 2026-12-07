@@ -41,17 +41,23 @@ class TileSet extends Sprite {
         for (let row = 0; row < tiles.length; row++) {
             const line = tiles[row];
             for (let col = 0; col < line.length; col++) {
-                const index = line[col] - first;
-                if (index > -1) {
+                // Tiled stores flip flags in the high four bits of the GID.
+                const gid = line[col] & 0x0fffffff;
+                const index = gid - first;
+                if (gid > 0 && index > -1) {
                     const rectangles = this.colliders[index];
                     if (rectangles?.length) {
                         const factor = this.tile.scaled.factor;
                         for (const rectangle of rectangles) {
+                            const localX = (line[col] & 0x80000000)
+                                ? this.tile.width - rectangle.x - rectangle.width : rectangle.x;
+                            const localY = (line[col] & 0x40000000)
+                                ? this.tile.height - rectangle.y - rectangle.height : rectangle.y;
                             colliders.push({
-                                left: x + rectangle.x * factor - margin,
-                                top: y + rectangle.y * factor - margin,
-                                right: x + (rectangle.x + rectangle.width) * factor + margin,
-                                bottom: y + (rectangle.y + rectangle.height) * factor + margin
+                                left: x + localX * factor - margin,
+                                top: y + localY * factor - margin,
+                                right: x + (localX + rectangle.width) * factor + margin,
+                                bottom: y + (localY + rectangle.height) * factor + margin
                             });
                         }
                     } else {
@@ -116,11 +122,28 @@ class TileSet extends Sprite {
         for (let row = 0; row < tiles.length; row++) {
             const line = tiles[row];
             for (let col = 0; col < line.length; col++) {
-                const index = line[col] - first;
-                if (index > -1) {
+                // Tiled stores flip flags in the high four bits of the GID.
+                const gid = line[col] & 0x0fffffff;
+                const index = gid - first;
+                if (gid > 0 && index > -1 && index < this.atlas.cols * this.atlas.rows) {
                     this.position(x, y);
                     this.cell(this.frame(index));
-                    super.render(view);
+                    const flipX = (line[col] & 0x80000000) !== 0;
+                    const flipY = (line[col] & 0x40000000) !== 0;
+                    if (flipX || flipY) {
+                        // Mirror around the same rounded screen-space center used by Sprite.
+                        const point = view.world2ScreenXY(x - this.origin.x, y - this.origin.y);
+                        const centerX = Math.round(point.x) + this.tile.scaled.halfWidth;
+                        const centerY = Math.round(point.y) + this.tile.scaled.halfHeight;
+                        view.ctx.save();
+                        view.ctx.translate(centerX, centerY);
+                        view.ctx.scale(flipX ? -1 : 1, flipY ? -1 : 1);
+                        view.ctx.translate(-centerX, -centerY);
+                        super.render(view);
+                        view.ctx.restore();
+                    } else {
+                        super.render(view);
+                    }
                 }
                 x += this.tile.scaled.width;
             }
