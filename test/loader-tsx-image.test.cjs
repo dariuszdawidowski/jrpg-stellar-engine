@@ -5,7 +5,7 @@ const test = require('node:test');
 const vm = require('node:vm');
 
 const sourceRoot = join(__dirname, '..', 'src');
-const sourceFiles = ['utils.js', 'loader-tsx.js'];
+const sourceFiles = ['utils.js', 'loaders/tsx.js'];
 
 function createLoader() {
     let markImageCreated;

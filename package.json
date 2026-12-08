@@ -26,6 +26,8 @@
   "homepage": "https://github.com/dariuszdawidowski/jrpg-stellar-engine#readme",
   "devDependencies": {
     "ejs": "^6.0.1",
-    "terser": "^5.49.0"
-  }
+    "terser": "^5.49.0",
+    "typescript": "^5.9.3"
+  },
+  "types": "index.d.ts"
 }

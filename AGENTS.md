@@ -94,7 +94,7 @@ This repository has a pre-built structural knowledge graph in `graphify-out/`.
 - Tests use Node's built-in runner (`node --test`) with `node:assert/strict` and `.cjs` files.
 - Most tests load individual source files into a `vm.createContext` and stub browser APIs (`document`, `Image`, `fetch`, canvas contexts). Source files must therefore remain runnable as plain scripts without ESM or Node-only top-level APIs.
 - Add a focused `test/<feature>.test.cjs` for new behavior. Use temp directories for build tests, as `test/build.test.cjs` does.
-- Known baseline: the suite is currently red because several tests still read pre-refactor flat paths such as `src/loader-tsx.js` and `src/sprite.js` instead of `src/loaders/...` and `src/entities/...`. These failures are not regressions from your change. Update the path when you touch such a test.
+- Source-loading tests must use the current `src/loaders/`, `src/entities/`, and `src/primitives/` paths. Load dependencies in order in VM contexts; for example, load `src/primitives/transform.js` before constructing a `Sprite`.
 - `npm run build` must also pass; `test/build.test.cjs` covers the template/minification pipeline.
 
 ## Adding or changing a source module

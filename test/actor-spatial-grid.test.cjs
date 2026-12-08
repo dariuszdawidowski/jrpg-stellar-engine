@@ -4,7 +4,7 @@ const { join } = require('node:path');
 const test = require('node:test');
 const vm = require('node:vm');
 
-const sourceFiles = ['utils.js', 'sprite.js', 'animsprite.js', 'spatial-grid.js', 'actor.js'];
+const sourceFiles = ['utils.js', 'primitives/transform.js', 'entities/sprite.js', 'entities/animsprite.js', 'spatial-grid.js', 'entities/actor.js'];
 
 function createContext(colliders) {
     const context = vm.createContext({ colliders });

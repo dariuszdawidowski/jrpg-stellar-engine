@@ -5,15 +5,17 @@ const test = require('node:test');
 const vm = require('node:vm');
 
 const utilsSource = readFileSync(join(__dirname, '..', 'src', 'utils.js'), 'utf8');
-const spriteSource = readFileSync(join(__dirname, '..', 'src', 'sprite.js'), 'utf8');
-const animspriteSource = readFileSync(join(__dirname, '..', 'src', 'animsprite.js'), 'utf8');
+const transformSource = readFileSync(join(__dirname, '..', 'src', 'primitives/transform.js'), 'utf8');
+const spriteSource = readFileSync(join(__dirname, '..', 'src', 'entities/sprite.js'), 'utf8');
+const animspriteSource = readFileSync(join(__dirname, '..', 'src', 'entities/animsprite.js'), 'utf8');
 const spatialGridSource = readFileSync(join(__dirname, '..', 'src', 'spatial-grid.js'), 'utf8');
-const actorSource = readFileSync(join(__dirname, '..', 'src', 'actor.js'), 'utf8');
+const actorSource = readFileSync(join(__dirname, '..', 'src', 'entities/actor.js'), 'utf8');
 const pathfinderSource = readFileSync(join(__dirname, '..', 'src', 'pathfinder.js'), 'utf8');
 
 function createEngineContext() {
     const context = vm.createContext({});
     vm.runInContext(utilsSource, context);
+    vm.runInContext(transformSource, context);
     vm.runInContext(spriteSource, context);
     vm.runInContext(animspriteSource, context);
     vm.runInContext(spatialGridSource, context);

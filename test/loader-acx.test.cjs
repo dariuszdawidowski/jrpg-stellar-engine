@@ -6,7 +6,7 @@ const vm = require('node:vm');
 
 function loadLoader() {
     const context = vm.createContext({ console, Math, Number, Object, Error });
-    for (const file of ['utils.js', 'loader-acx.js']) {
+    for (const file of ['utils.js', 'loaders/acx.js']) {
         vm.runInContext(readFileSync(join(__dirname, '..', 'src', file), 'utf8'), context);
     }
     return context;

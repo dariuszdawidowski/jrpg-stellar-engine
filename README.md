@@ -37,6 +37,20 @@ Classes and functions (`Actor`, `Level`, `Cache`, `Pathfinder`, `randomRangeInt`
 const { Actor, Level, Cache, Pathfinder } = require('jrpg-stellar-engine');
 ```
 
+## TypeScript
+The npm package includes `index.d.ts`; no separate `@types` package is needed.
+
+```ts
+import engine from 'jrpg-stellar-engine';
+import type { ActorOptions, Point } from 'jrpg-stellar-engine';
+
+const options: ActorOptions = { resource: 'hero.png', width: 32, height: 32 };
+const actor = new engine.Actor(options);
+const position: Point = actor.transform;
+```
+
+The default import uses CommonJS interop (`esModuleInterop`); `import engine = require('jrpg-stellar-engine')` is also supported. These declarations describe the package API, including its DOM/canvas types. Game-specific extensions belong in the consuming project. Run `node --test test/types.test.cjs` to check package resolution, valid calls and rejected invalid calls in strict TypeScript mode.
+
 # Pathfinding
 `Pathfinder` finds a path using the level's collider list. Pass `level.getColliderGrid()` instead of `level.getColliders()` to use spatial queries. `findPath()` may return `null` while an incremental search is still in progress; call it again with the same start, end, and collider source to continue. After mutating colliders in place, call `level.invalidateColliderGrid()` when using a grid, then call `pathfinder.invalidateSearch()` before searching again.
 

@@ -1,0 +1,24 @@
+import engine = require('jrpg-stellar-engine');
+import type { ActorOptions, Point } from 'jrpg-stellar-engine';
+
+const options: ActorOptions = { resource: 'hero.png', width: 64, height: 64 };
+const actor = new engine.Actor(options);
+const view = new engine.View({ canvas: document.createElement('canvas') });
+const level = new engine.Level({ view });
+const grid = level.getColliderGrid();
+const path: Point[] | null = new engine.Pathfinder({}).findPath(actor.transform, { x: 10, y: 20 }, grid);
+actor.mount('hand', new engine.Actor(options));
+level.render(view, { passes: [{ layers: ['ground'] }, { render: (v, l) => l.debug(v), lit: true }] });
+const image: HTMLImageElement = view.screenshot();
+const stairsOffset: number | null = actor.stairsRight([], 0.016);
+const mask = new engine.Mask({ name: 'door', x: 0, y: 0, left: 0, top: 0, right: 10, bottom: 10 });
+actor.collideWithMask(mask);
+// @ts-expect-error Movement requires numeric coordinates.
+actor.move('left', 0);
+// @ts-expect-error The engine update API accepts elapsed seconds, not a game-specific object.
+actor.update({ deltaTime: 0.016 });
+// @ts-expect-error A render pass cannot contain both a callback and layers.
+level.render(view, { passes: [{ layers: ['ground'], render() {} }] });
+// @ts-expect-error Mask has x/y, not a transform property.
+mask.transform;
+void [path, image, stairsOffset];

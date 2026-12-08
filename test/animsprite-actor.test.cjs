@@ -8,7 +8,7 @@ const sourceRoot = join(__dirname, '..', 'src');
 
 function loadActors() {
     const context = vm.createContext({ Math, Number, Object, Error, EPSILON: 0.00001 });
-    for (const file of ['sprite.js', 'animsprite.js', 'actor.js']) {
+    for (const file of ['primitives/transform.js', 'entities/sprite.js', 'entities/animsprite.js', 'entities/actor.js']) {
         vm.runInContext(readFileSync(join(sourceRoot, file), 'utf8'), context);
     }
     return context;

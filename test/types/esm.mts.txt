@@ -1,0 +1,9 @@
+import engine, { Actor, LoaderTMX, type Point } from 'jrpg-stellar-engine';
+const actor: Actor = new engine.Actor({ resource: 'hero.png', width: 32, height: 32 });
+const point: Point = actor.transform;
+class CustomLoader extends LoaderTMX {
+    override parseObjectCustom(level: engine.Level, node: Element, properties: engine.Properties): unknown {
+        return { level, node, properties };
+    }
+}
+void [point, CustomLoader];
