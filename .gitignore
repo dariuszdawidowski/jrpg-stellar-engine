@@ -134,6 +134,11 @@ dist
 Thumbs.db
 .vsconfig
 
+# Graphify cache
+graphify-out/cache/
+graphify-out/manifest.json
+graphify-out/cost.json
+
 # Custom
 dist/
 deploy
