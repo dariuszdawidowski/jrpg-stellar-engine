@@ -10,6 +10,12 @@ Example #1:
     <collider x="-4" y="-4" width="24" height="24" />
 </actor>
 
+ACX v0.6 also accepts zero-based atlas coordinates instead of tileid:
+<animation name="idle">
+    <frame xy="6,10" duration="250"/>
+</animation>
+Use exactly one of xy or tileid per frame; tileid remains supported.
+
 Example #2:
 
 <actor version="0.5" slug="penguin-1" name="Penguin 1" class="MOB" resource="#mob1" width="88" height="88" cols="4" rows="4">
@@ -100,7 +106,7 @@ class LoaderACX {
     parseData(args) {
         const { actor, scale, transform } = args;
         const version = actor.getAttribute('version');
-        if (version && (version == '0.2' || version == '0.3' || version == '0.4' || version == '0.5')) {
+        if (version && (version == '0.2' || version == '0.3' || version == '0.4' || version == '0.5' || version == '0.6')) {
             const name = actor.getAttribute('name');
             const slug = actor.hasAttribute('slug') ? actor.getAttribute('slug') : parseSlug(name);
             const className = actor.hasAttribute('class') ? actor.getAttribute('class') : actor.getAttribute('type');
@@ -177,9 +183,18 @@ class LoaderACX {
                         anim[animName] = [];
                         const frames = animation.querySelectorAll('frame');
                         frames.forEach(frame => {
-                            const tileId = parseInt(frame.getAttribute('tileid'));
+                            let frameIndex = parseInt(frame.getAttribute('tileid'));
+                            if (version === '0.6' && frame.hasAttribute('xy')) {
+                                const xy = frame.getAttribute('xy').split(',').map(value => value.trim());
+                                if (frame.hasAttribute('tileid') || xy.length !== 2 ||
+                                    !xy.every(value => /^\d+$/.test(value) && Number.isSafeInteger(Number(value)))) {
+                                    throw new Error(`Invalid ACX animation "${animName}": xy requires two non-negative integer coordinates and no tileid`);
+                                }
+                                // AnimSprite converts zero-based atlas coordinates to a tile index.
+                                frameIndex = xy.map(Number);
+                            }
                             const duration = parseInt(frame.getAttribute('duration'));
-                            anim[animName].push({frame: tileId, duration});
+                            anim[animName].push({frame: frameIndex, duration});
                         });
                     });
                     params['animations'] = anim;

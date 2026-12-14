@@ -19,7 +19,7 @@ After loading, use supported `Level` methods and data such as spawn points, laye
 
 ## Actors
 
-- `LoaderACX.parseActor({ xml, scale, ... })` asynchronously parses an ACX actor definition and creates an engine actor.
+- `LoaderACX.parseActor({ xml, scale, ... })` asynchronously parses an ACX actor definition and creates an engine actor. ACX v0.6 frames may use `xy="6,10"` (zero-based column,row) instead of `tileid`; use exactly one per frame. The loader passes `[x, y]` to AnimSprite, which converts it to `x + y * cols`. Duration is milliseconds; ACX v0.2–v0.5 and tileid remain supported.
 - `Actor` extends the animated sprite behavior and provides movement/collision helpers, animation state, and optional mounts. Check exact methods/arguments before calling them; a method shown on a subclass in a sample may not be part of the base API.
 - A game may subclass `Actor` for domain behavior, but keep its dependencies explicit. Avoid copying sample classes that reach through a global `main` singleton.
 

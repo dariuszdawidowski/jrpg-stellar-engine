@@ -51,6 +51,20 @@ const position: Point = actor.transform;
 
 The default import uses CommonJS interop (`esModuleInterop`); `import engine = require('jrpg-stellar-engine')` is also supported. These declarations describe the package API, including its DOM/canvas types. Game-specific extensions belong in the consuming project. Run `node --test test/types.test.cjs` to check package resolution, valid calls and rejected invalid calls in strict TypeScript mode.
 
+## ACX v0.6 animation coordinates
+ACX v0.6 accepts zero-based atlas coordinates (`x` = column, `y` = row):
+
+```xml
+<actor version="0.6" name="Hero" class="Actor" resource="hero.png" width="128" height="176" cols="8" rows="11">
+    <animation name="idle">
+        <frame xy="6,10" duration="250"/>
+        <frame tileid="60" duration="250"/>
+    </animation>
+</actor>
+```
+
+Each frame uses either `xy` or `tileid`. `xy` requires two non-negative integers separated by a comma; whitespace is allowed. Coordinates are passed to `AnimSprite` as `[x, y]`, which converts them to `x + y * cols` (here `86`). Duration remains in milliseconds. Existing ACX v0.2–v0.5 files and `tileid` frames remain supported.
+
 # Pathfinding
 `Pathfinder` finds a path using the level's collider list. Pass `level.getColliderGrid()` instead of `level.getColliders()` to use spatial queries. `findPath()` may return `null` while an incremental search is still in progress; call it again with the same start, end, and collider source to continue. After mutating colliders in place, call `level.invalidateColliderGrid()` when using a grid, then call `pathfinder.invalidateSearch()` before searching again.
 

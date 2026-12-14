@@ -93,3 +93,50 @@ test('LoaderACX rejects unsupported actor data instead of creating partial param
 
     assert.equal(loader.parseData({ actor, scale: 1, transform: { x: 0, y: 0 } }), undefined);
 });
+function animatedActor(frames, version = '0.6') {
+    return element({
+        version, name: 'Hero', class: 'Actor', resource: '#hero',
+        width: '128', height: '176', cols: '8', rows: '11'
+    }, { animation: [element({ name: 'idle' }, { frame: frames })] });
+}
+
+test('ACX v0.6 mixes xy and tileid frames and AnimSprite plays the converted atlas cells', () => {
+    const context = loadLoader();
+    for (const file of ['primitives/transform.js', 'entities/sprite.js', 'entities/animsprite.js']) {
+        vm.runInContext(readFileSync(join(__dirname, '..', 'src', file), 'utf8'), context);
+    }
+    const loader = vm.runInContext('new LoaderACX()', context);
+    const result = loader.parseData({
+        actor: animatedActor([
+            element({ xy: '6,10', duration: '250' }),
+            element({ xy: ' 0, 1 ', duration: '100' }),
+            element({ tileid: '60', duration: '200' }),
+            element({ xy: '0,0', duration: '150' })
+        ]), scale: 2, transform: { x: 0, y: 0 }
+    });
+    assert.deepEqual(Array.from(result.animations.idle[0].frame), [6, 10]);
+    assert.equal(result.animations.idle[0].duration, 250);
+    context.options = result;
+    const sprite = vm.runInContext('new AnimSprite(options)', context);
+    sprite.anim.play('idle');
+    assert.equal(sprite.anim.frame(), 86);
+    sprite.update(0.25);
+    assert.equal(sprite.anim.frame(), 8);
+    sprite.update(0.1);
+    assert.equal(sprite.anim.frame(), 60);
+    sprite.update(0.2);
+    assert.equal(sprite.anim.frame(), 0);
+});
+
+test('ACX v0.6 rejects malformed or ambiguous xy frames', () => {
+    const loader = vm.runInContext('new LoaderACX()', loadLoader());
+    for (const xy of ['', '6', '6,', ',10', '1,2,3', '-1,2', '1.5,2', 'x,2', 'Infinity,2']) {
+        assert.throws(() => loader.parseData({
+            actor: animatedActor([element({ xy, duration: '250' })]), scale: 1, transform: { x: 0, y: 0 }
+        }), /xy requires two non-negative integer coordinates/);
+    }
+    assert.throws(() => loader.parseData({
+        actor: animatedActor([element({ xy: '6,10', tileid: '60', duration: '250' })]),
+        scale: 1, transform: { x: 0, y: 0 }
+    }), /no tileid/);
+});
